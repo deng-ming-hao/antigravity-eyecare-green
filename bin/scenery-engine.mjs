@@ -39,6 +39,7 @@ export function getDataDir() {
     || path.join(os.homedir(), ".gemini", "config", "plugin-data", "eyecare-green");
   fs.mkdirSync(path.join(dir, "online-cache"), { recursive: true });
   fs.mkdirSync(path.join(dir, "thumbs"), { recursive: true });
+  fs.mkdirSync(path.join(dir, "rendered"), { recursive: true });
   return dir;
 }
 
@@ -166,9 +167,45 @@ export function getImageDimensions(imgPath) {
   return { width: Number(wMatch[1]), height: Number(hMatch[1]) };
 }
 
+let _dimCacheMem = null;
+
+function getDimCachePath() {
+  return path.join(getDataDir(), "dim-cache.json");
+}
+
+function loadDimCache() {
+  if (_dimCacheMem) return _dimCacheMem;
+  try {
+    const p = getDimCachePath();
+    if (fs.existsSync(p)) {
+      _dimCacheMem = JSON.parse(fs.readFileSync(p, "utf8"));
+      return _dimCacheMem;
+    }
+  } catch {}
+  _dimCacheMem = {};
+  return _dimCacheMem;
+}
+
+function saveDimCache(cache) {
+  try {
+    const p = getDimCachePath();
+    const tmp = `${p}.${process.pid}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(cache), "utf8");
+    fs.renameSync(tmp, p);
+  } catch {}
+}
+
 export function isTrue4KImage(imgPath) {
   try {
+    const st = fs.statSync(imgPath);
+    const cache = loadDimCache();
+    const hit = cache[imgPath];
+    if (hit && hit.mtimeMs === st.mtimeMs && hit.size === st.size) {
+      return hit.width >= MIN_4K_WIDTH && hit.height >= MIN_4K_HEIGHT;
+    }
     const { width, height } = getImageDimensions(imgPath);
+    cache[imgPath] = { mtimeMs: st.mtimeMs, size: st.size, width, height };
+    saveDimCache(cache);
     return width >= MIN_4K_WIDTH && height >= MIN_4K_HEIGHT;
   } catch {
     return false;
@@ -594,14 +631,75 @@ export function gradeEyeCareInto(srcRgb, dstRgb, stats, options) {
   return dstRgb;
 }
 
+function getRenderedCacheDir(item, filterPresetKey) {
+  const st = fs.statSync(item.absPath);
+  const safeId = item.id.replace(/[^a-zA-Z0-9_-]/g, "_");
+  const key = `${safeId}__${filterPresetKey}__${Math.round(st.mtimeMs)}_${st.size}`;
+  return path.join(getDataDir(), "rendered", key);
+}
+
+function copyAtomic(src, dest) {
+  const tmp = `${dest}.${process.pid}.${Date.now()}.tmp.jpg`;
+  fs.copyFileSync(src, tmp);
+  fs.renameSync(tmp, dest);
+}
+
+function pruneRenderedCache(maxEntries = 16) {
+  try {
+    const base = path.join(getDataDir(), "rendered");
+    if (!fs.existsSync(base)) return;
+    const dirs = fs.readdirSync(base)
+      .map((name) => {
+        const p = path.join(base, name);
+        try {
+          const st = fs.statSync(p);
+          return st.isDirectory() ? { p, mtimeMs: st.mtimeMs } : null;
+        } catch { return null; }
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.mtimeMs - a.mtimeMs);
+    for (const old of dirs.slice(maxEntries)) {
+      try { fs.rmSync(old.p, { recursive: true, force: true }); } catch {}
+    }
+  } catch {}
+}
+
 /**
  * Render all 3 unique native 3840x2160 4K active wallpapers reusing a SINGLE workRgb buffer.
+ * Uses persistent rendered cache keyed by {id, filterPreset, mtimeMs, size} for <10ms instant switching!
  */
 export function renderAndActivateScenery(item, filterPresetKey = "balanced") {
   if (!isTrue4KImage(item.absPath)) {
     throw new Error(`拒绝加载低于 4K (3840×2160) 的图片: ${item.absPath}`);
   }
   const preset = FILTER_PRESETS[filterPresetKey] || FILTER_PRESETS.balanced;
+  const cacheDir = getRenderedCacheDir(item, filterPresetKey);
+  const cLight = path.join(cacheDir, "light.jpg");
+  const cDark = path.join(cacheDir, "dark.jpg");
+  const cPanoDark = path.join(cacheDir, "pano-dark.jpg");
+
+  if (fs.existsSync(cLight) && fs.existsSync(cDark) && fs.existsSync(cPanoDark)) {
+    copyAtomic(cLight, ACTIVE_TARGETS.light);
+    copyAtomic(cDark, ACTIVE_TARGETS.dark);
+    copyAtomic(cPanoDark, ACTIVE_TARGETS.panoDark);
+    const now = new Date();
+    try { fs.utimesSync(cacheDir, now, now); } catch {}
+    return {
+      id: item.id,
+      title: item.title,
+      location: item.location,
+      resolution: `${TARGET_4K_WIDTH}×${TARGET_4K_HEIGHT}`,
+      lightSizeKiB: Number((fs.statSync(cLight).size / 1024).toFixed(1)),
+      darkSizeKiB: Number((fs.statSync(cDark).size / 1024).toFixed(1)),
+      panoDarkSizeKiB: Number((fs.statSync(cPanoDark).size / 1024).toFixed(1)),
+      source: item.source,
+      sourceLabel: item.sourceLabel,
+      filterPreset: filterPresetKey,
+      cacheHit: true,
+    };
+  }
+
+  fs.mkdirSync(cacheDir, { recursive: true });
   const full4K = decodeTo16x9Rgb(item.absPath, TARGET_4K_WIDTH);
   sharpen4KRgbInPlace(full4K.width, full4K.height, full4K.rgb, preset.sharpenStrength, 4);
   const stats = analyzeLuminance(full4K.rgb);
@@ -614,7 +712,8 @@ export function renderAndActivateScenery(item, filterPresetKey = "balanced") {
     yRange: preset.lightRange,
     chroma: preset.vibranceLight,
   });
-  const lightBytes = write4KJpegAtomic(full4K.width, full4K.height, workRgb, ACTIVE_TARGETS.light, 89);
+  const lightBytes = write4KJpegAtomic(full4K.width, full4K.height, workRgb, cLight, 89);
+  copyAtomic(cLight, ACTIVE_TARGETS.light);
 
   ensureThumbnailDataUri(item, { width: full4K.width, height: full4K.height, rgb: workRgb });
 
@@ -623,14 +722,18 @@ export function renderAndActivateScenery(item, filterPresetKey = "balanced") {
     yRange: preset.darkRange,
     chroma: preset.vibranceDark,
   });
-  const darkBytes = write4KJpegAtomic(full4K.width, full4K.height, workRgb, ACTIVE_TARGETS.dark, 88);
+  const darkBytes = write4KJpegAtomic(full4K.width, full4K.height, workRgb, cDark, 88);
+  copyAtomic(cDark, ACTIVE_TARGETS.dark);
 
   gradeEyeCareInto(full4K.rgb, workRgb, stats, {
     mode: "dark",
     yRange: preset.panoDarkRange,
     chroma: preset.vibranceDark,
   });
-  const panoDarkBytes = write4KJpegAtomic(full4K.width, full4K.height, workRgb, ACTIVE_TARGETS.panoDark, 88);
+  const panoDarkBytes = write4KJpegAtomic(full4K.width, full4K.height, workRgb, cPanoDark, 88);
+  copyAtomic(cPanoDark, ACTIVE_TARGETS.panoDark);
+
+  pruneRenderedCache(16);
 
   return {
     id: item.id,
@@ -643,6 +746,7 @@ export function renderAndActivateScenery(item, filterPresetKey = "balanced") {
     source: item.source,
     sourceLabel: item.sourceLabel,
     filterPreset: filterPresetKey,
+    cacheHit: false,
   };
 }
 
