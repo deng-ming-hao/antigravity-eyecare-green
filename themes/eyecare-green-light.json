@@ -1,0 +1,62 @@
+{
+  "id": "eyecare-green-light",
+  "label": "豆沙绿护眼",
+  "mode": "light",
+  "seeds": {
+    "background": "#d7e7d8",
+    "foreground": "#071209",
+    "primary": "#1f5e3c",
+    "primaryForeground": "#f6fcf6",
+    "codeForeground": "#0a3d29",
+    "sidebar": "#c7dcc9",
+    "card": "#f2f9f2e8",
+    "homeGlow": "#3b8c6018",
+    "border": "#0712092b",
+    "cardBorder": "#07120924",
+    "link": "#0c464d",
+    "success": "#124d27",
+    "warning": "#5e3b05",
+    "error": "#7d1818",
+    "sidebarStrong": "#b9d2bc",
+    "cardStrong": "#f7fcf7f2",
+    "borderStrong": "#07120948",
+    "cardBorderStrong": "#07120938"
+  },
+  "syntax": {
+    "comment": "#27422d",
+    "punctuation": "#203625",
+    "property": "#0a3d29",
+    "deleted": "#7d1818",
+    "inserted": "#124d27",
+    "tag": "#104533",
+    "constant": "#593009",
+    "number": "#613307",
+    "string": "#10451d",
+    "attrName": "#0c464d",
+    "builtin": "#0e404a",
+    "operator": "#1e3623",
+    "variable": "#122e1c",
+    "attrValue": "#10451d",
+    "keyword": "#14305c",
+    "function": "#0b3e4a",
+    "className": "#523006",
+    "regex": "#5c2713"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/active-light.jpg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/active-light.jpg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/veil-column-light.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "eyecare-panorama-dark",
+  "label": "豆沙绿·全景画卷",
+  "mode": "dark",
+  "seeds": {
+    "background": "#141e18",
+    "foreground": "#eef8ef",
+    "primary": "#6cc488",
+    "primaryForeground": "#08120b",
+    "codeForeground": "#b2f0c8",
+    "sidebar": "#0f1712",
+    "card": "#18261de0",
+    "homeGlow": "#64ba8014",
+    "border": "#eef8ef29",
+    "cardBorder": "#eef8ef22",
+    "link": "#99ebe3",
+    "success": "#91e8a8",
+    "warning": "#f5cb78",
+    "error": "#f7a6a6",
+    "sidebarStrong": "#0a100c",
+    "cardStrong": "#1f3025f2",
+    "borderStrong": "#eef8ef45",
+    "cardBorderStrong": "#eef8ef36"
+  },
+  "syntax": {
+    "comment": "#aacfb2",
+    "punctuation": "#c0d9c5",
+    "property": "#b2f0c8",
+    "deleted": "#f7a6a6",
+    "inserted": "#91e8a8",
+    "tag": "#9eedbe",
+    "constant": "#f5cf95",
+    "number": "#f5cf95",
+    "string": "#c2f2ad",
+    "attrName": "#aaeae5",
+    "builtin": "#9eeae4",
+    "operator": "#d0e6d4",
+    "variable": "#e6f7e8",
+    "attrValue": "#c2f2ad",
+    "keyword": "#add6fa",
+    "function": "#99ebe3",
+    "className": "#f7dd9c",
+    "regex": "#f2be9f"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/active-dark.jpg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/active-pano-dark.jpg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/veil-column-pano-dark.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

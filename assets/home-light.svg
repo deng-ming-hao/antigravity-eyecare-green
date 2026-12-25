@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Static artwork: zero idle GPU compositor repaints on Home screen -->
+
+  <defs>
+    <radialGradient id="sunMist" cx="50%" cy="16%" r="58%">
+      <stop offset="0%" stop-color="#f6fcf3" stop-opacity="0.82"/>
+      <stop offset="45%" stop-color="#e1efe0" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d7e7d8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="washLeft" cx="10%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#b4d6ba" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#d7e7d8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="washRight" cx="90%" cy="24%" r="34%">
+      <stop offset="0%" stop-color="#eef8eb" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#d7e7d8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a6ceb0" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#d7e7d8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87b893" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#d7e7d8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6da27a" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#d7e7d8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="silkGrain" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M8 20 Q18 18 28 21" stroke="#286d49" stroke-opacity="0.032" stroke-width="0.7" fill="none"/>
+      <path d="M54 64 Q66 61 78 65" stroke="#286d49" stroke-opacity="0.028" stroke-width="0.7" fill="none"/>
+      <circle cx="42" cy="36" r="0.7" fill="#286d49" fill-opacity="0.028"/>
+      <circle cx="82" cy="18" r="0.6" fill="#286d49" fill-opacity="0.024"/>
+      <circle cx="20" cy="76" r="0.6" fill="#286d49" fill-opacity="0.026"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#d7e7d8"/>
+  <rect width="1600" height="900" fill="url(#sunMist)"/>
+  <rect width="1600" height="900" fill="url(#washLeft)"/>
+  <rect width="1600" height="900" fill="url(#washRight)"/>
+  <rect width="1600" height="900" fill="url(#silkGrain)"/>
+
+  <!-- 极细水墨同心光环 -->
+  <g fill="none" stroke="#286d49" stroke-opacity="0.055" stroke-width="1">
+    <circle cx="800" cy="210" r="190"/>
+    <circle cx="800" cy="210" r="320" stroke-dasharray="6 10"/>
+    <circle cx="800" cy="210" r="460" stroke-opacity="0.035"/>
+  </g>
+
+  <!-- 三层雾山（上移至 Home 遮罩可见度最高的区间） -->
+  <path d="M-20,375 C190,295 390,405 640,340 C890,275 1130,385 1370,315 C1485,282 1555,305 1620,325 L1620,900 L-20,900 Z" fill="url(#mtnFar)"/>
+  <path d="M-20,455 C230,370 470,485 750,405 C1030,325 1290,445 1620,375 L1620,900 L-20,900 Z" fill="url(#mtnMid)"/>
+  <path d="M-20,545 C290,460 560,575 880,490 C1190,405 1420,520 1620,470 L1620,900 L-20,900 Z" fill="url(#mtnNear)"/>
+
+  <!-- 右上角竹枝与错落竹叶 -->
+  <g class="bamboo-r" fill="#286d49" opacity="0.10">
+    <!-- 主竿（带微弧与竹节感） -->
+    <path d="M1432,-20 Q1416,75 1396,170 L1404,171 Q1424,76 1440,-19 Z"/>
+    <path d="M1395,176 Q1378,265 1358,365 L1365,366 Q1385,266 1402,177 Z"/>
+    <path d="M1504,-14 Q1486,78 1466,162 L1472,163 Q1492,79 1510,-13 Z"/>
+    <path d="M1465,168 Q1448,238 1428,312 L1433,313 Q1453,239 1470,169 Z"/>
+    <!-- 竹节横痕 -->
+    <rect x="1391" y="171" width="14" height="2.4" rx="1" transform="rotate(11 1398 172)"/>
+    <rect x="1461" y="163" width="12" height="2.2" rx="1" transform="rotate(12 1467 164)"/>
+    <!-- 细枝 -->
+    <path d="M1398,172 Q1348,148 1288,162 L1289,165 Q1348,152 1397,175 Z"/>
+    <path d="M1402,172 Q1444,126 1506,118 L1507,121 Q1446,129 1404,175 Z"/>
+    <path d="M1372,262 Q1322,256 1272,276 L1273,279 Q1323,260 1372,265 Z"/>
+    <!-- 竹叶组 -->
+    <path d="M1344,154 C1292,126 1236,130 1184,158 C1240,152 1294,154 1344,154 Z"/>
+    <path d="M1332,162 C1278,158 1228,182 1182,222 C1238,204 1286,184 1332,162 Z"/>
+    <path d="M1396,112 C1352,84 1304,80 1256,96 C1306,102 1352,108 1396,112 Z"/>
+    <path d="M1412,150 C1458,118 1512,108 1568,120 C1514,134 1464,146 1412,150 Z"/>
+    <path d="M1470,164 C1516,142 1564,142 1608,160 C1560,168 1514,170 1470,164 Z"/>
+    <path d="M1364,262 C1312,248 1260,260 1214,292 C1266,282 1316,274 1364,262 Z"/>
+    <path d="M1366,268 C1324,284 1288,314 1260,352 C1302,326 1336,298 1366,268 Z"/>
+    <path d="M1432,292 C1472,276 1514,282 1554,302 C1512,304 1472,300 1432,292 Z"/>
+  </g>
+
+  <!-- 左上角轻盈竹叶 -->
+  <g class="bamboo-l" fill="#286d49" opacity="0.07">
+    <path d="M116,-20 Q138,76 164,162 L158,163 Q132,77 110,-19 Z"/>
+    <path d="M160,168 Q182,238 208,312 L202,313 Q176,239 154,169 Z"/>
+    <rect x="153" y="163" width="13" height="2.2" rx="1" transform="rotate(-14 159 164)"/>
+    <path d="M146,102 C198,84 252,96 300,126 C246,120 196,114 146,102 Z"/>
+    <path d="M158,164 C216,154 274,176 322,214 C266,198 210,182 158,164 Z"/>
+    <path d="M152,164 C100,152 50,170 6,204 C56,192 106,180 152,164 Z"/>
+    <path d="M182,248 C134,244 90,264 52,296 C98,284 142,268 182,248 Z"/>
+  </g>
+
+  <!-- 微光浮尘 -->
+  <g fill="#f6fcf3">
+    <circle class="mote" cx="420" cy="180" r="2.2"/>
+    <circle class="mote-2" cx="620" cy="120" r="1.6"/>
+    <circle class="mote" cx="1040" cy="150" r="2.0"/>
+    <circle class="mote-2" cx="1180" cy="240" r="1.8"/>
+    <circle class="mote" cx="310" cy="290" r="1.5"/>
+  </g>
+</svg>

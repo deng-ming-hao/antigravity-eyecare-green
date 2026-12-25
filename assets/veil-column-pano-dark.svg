@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <!-- Borderless full-bleed dark panorama: ultra-subtle 22% dark center anchor so full-screen dark forest photography stays completely borderless and zero-haze -->
+    <linearGradient id="veilPanoDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0a120d" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#0a120d" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#0a120d" stop-opacity="0.22"/>
+      <stop offset="85%" stop-color="#0a120d" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a120d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#veilPanoDark)"/>
+</svg>

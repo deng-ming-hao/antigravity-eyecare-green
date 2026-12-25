@@ -1,0 +1,57 @@
+{
+  "id": "eyecare-bamboo-dark",
+  "label": "豆沙绿·竹影宣纸",
+  "mode": "dark",
+  "seeds": {
+    "background": "#141e18",
+    "foreground": "#d8e7d9",
+    "primary": "#64ba80",
+    "primaryForeground": "#0c1710",
+    "codeForeground": "#93dbb0",
+    "sidebar": "#0f1712",
+    "card": "#1d2b22",
+    "homeGlow": "#64ba802e",
+    "border": "#d8e7d922",
+    "cardBorder": "#d8e7d91a",
+    "link": "#78ccc4",
+    "success": "#74cc8d",
+    "warning": "#e3bb68",
+    "error": "#e58585",
+    "sidebarStrong": "#0a100c",
+    "cardStrong": "#24352a",
+    "borderStrong": "#d8e7d940",
+    "cardBorderStrong": "#d8e7d930"
+  },
+  "syntax": {
+    "comment": "#84a88c",
+    "punctuation": "#9eb8a3",
+    "property": "#93dbb0",
+    "deleted": "#e58585",
+    "inserted": "#74cc8d",
+    "tag": "#7fd0a2",
+    "constant": "#e0b575",
+    "number": "#e0b575",
+    "string": "#a4da8e",
+    "attrName": "#8cd1cb",
+    "builtin": "#7ecdc7",
+    "operator": "#b2c9b6",
+    "variable": "#cee3d0",
+    "attrValue": "#a4da8e",
+    "keyword": "#8dbde6",
+    "function": "#78ccc4",
+    "className": "#e6c880",
+    "regex": "#dea185"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-dark.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    }
+  }
+}

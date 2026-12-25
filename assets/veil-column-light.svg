@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="shadowL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#07170c" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#07170c" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#07170c" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="shadowR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#07170c" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#07170c" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#07170c" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Translucent 78% bean-paste green reading sheet: lets crisp 4K landscape detail breathe while keeping text >= 10.5:1 -->
+    <linearGradient id="jadeSheet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#dceee0" stop-opacity="0.76"/>
+      <stop offset="50%" stop-color="#d8ebd9" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#d5e9d6" stop-opacity="0.80"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="0" width="16" height="1000" fill="url(#shadowL)"/>
+  <rect x="968" y="0" width="16" height="1000" fill="url(#shadowR)"/>
+
+  <rect x="32" y="0" width="936" height="1000" fill="url(#jadeSheet)"/>
+
+  <line x1="32" y1="0" x2="32" y2="1000" stroke="#246643" stroke-opacity="0.32" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <line x1="968" y1="0" x2="968" y2="1000" stroke="#246643" stroke-opacity="0.32" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <line x1="33.5" y1="0" x2="33.5" y2="1000" stroke="#f6fcf6" stroke-opacity="0.50" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <line x1="966.5" y1="0" x2="966.5" y2="1000" stroke="#f6fcf6" stroke-opacity="0.50" stroke-width="1" vector-effect="non-scaling-stroke"/>
+</svg>

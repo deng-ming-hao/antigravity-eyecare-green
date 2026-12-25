@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="chatMistTop" cx="18%" cy="10%" r="58%">
+      <stop offset="0%" stop-color="#f4fbf2" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#d7e7d8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="chatShadeBottom" cx="86%" cy="88%" r="56%">
+      <stop offset="0%" stop-color="#bdd8c1" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#d7e7d8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="chatCenterSoft" cx="52%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#ebf6ea" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d7e7d8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="xuanPaper" width="120" height="120" patternUnits="userSpaceOnUse">
+      <!-- 极细宣纸短纤维 -->
+      <path d="M10 18 Q22 15 34 19" stroke="#286d49" stroke-opacity="0.042" stroke-width="0.7" fill="none"/>
+      <path d="M68 42 Q84 38 98 44" stroke="#286d49" stroke-opacity="0.036" stroke-width="0.7" fill="none"/>
+      <path d="M24 84 Q38 80 52 85" stroke="#286d49" stroke-opacity="0.038" stroke-width="0.65" fill="none"/>
+      <path d="M84 96 Q96 92 108 97" stroke="#286d49" stroke-opacity="0.032" stroke-width="0.6" fill="none"/>
+      <path d="M46 54 Q52 46 58 38" stroke="#f6fcf3" stroke-opacity="0.16" stroke-width="0.7" fill="none"/>
+      <path d="M104 16 Q110 24 114 34" stroke="#f6fcf3" stroke-opacity="0.14" stroke-width="0.6" fill="none"/>
+      <!-- 微小纸点 -->
+      <circle cx="16" cy="56" r="0.8" fill="#286d49" fill-opacity="0.035"/>
+      <circle cx="62" cy="14" r="0.7" fill="#286d49" fill-opacity="0.030"/>
+      <circle cx="94" cy="70" r="0.8" fill="#286d49" fill-opacity="0.032"/>
+      <circle cx="38" cy="108" r="0.6" fill="#286d49" fill-opacity="0.028"/>
+      <circle cx="76" cy="78" r="0.7" fill="#f6fcf3" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#d7e7d8"/>
+  <rect width="1600" height="900" fill="url(#chatMistTop)"/>
+  <rect width="1600" height="900" fill="url(#chatShadeBottom)"/>
+  <rect width="1600" height="900" fill="url(#chatCenterSoft)"/>
+  <rect width="1600" height="900" fill="url(#xuanPaper)"/>
+</svg>

@@ -1,0 +1,57 @@
+{
+  "id": "eyecare-bamboo-light",
+  "label": "豆沙绿·竹影宣纸",
+  "mode": "light",
+  "seeds": {
+    "background": "#d7e7d8",
+    "foreground": "#1a2a1e",
+    "primary": "#286d49",
+    "primaryForeground": "#f4faf4",
+    "codeForeground": "#1a573e",
+    "sidebar": "#c7dcc9",
+    "card": "#eef6ee",
+    "homeGlow": "#3b8c602e",
+    "border": "#1a2a1e24",
+    "cardBorder": "#1a2a1e1c",
+    "link": "#1b6166",
+    "success": "#21663b",
+    "warning": "#7b5212",
+    "error": "#9c2b2b",
+    "sidebarStrong": "#b9d2bc",
+    "cardStrong": "#f5fbf5",
+    "borderStrong": "#1a2a1e44",
+    "cardBorderStrong": "#1a2a1e33"
+  },
+  "syntax": {
+    "comment": "#436149",
+    "punctuation": "#445e49",
+    "property": "#1a573e",
+    "deleted": "#9c2b2b",
+    "inserted": "#21663b",
+    "tag": "#24634c",
+    "constant": "#78481b",
+    "number": "#7f4d18",
+    "string": "#236332",
+    "attrName": "#1b6166",
+    "builtin": "#1d5b68",
+    "operator": "#3b5641",
+    "variable": "#294d36",
+    "attrValue": "#236332",
+    "keyword": "#2a497a",
+    "function": "#195a66",
+    "className": "#704914",
+    "regex": "#7a3f28"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    }
+  }
+}

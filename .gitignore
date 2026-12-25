@@ -1,0 +1,12 @@
+# Runtime generated 4K wallpaper artifacts (created locally by scenery-engine)
+assets/active-*.jpg
+assets/gallery/*.jpg
+assets/gallery/*.png
+assets/gallery/*.webp
+assets/gallery/manifest.json
+
+# OS / editor / temporary files
+.DS_Store
+*.tmp
+*.log
+*.lock
